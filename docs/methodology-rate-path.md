@@ -5,7 +5,7 @@ Code: `src/mortgage_path.py`. Output: `data/processed/mortgage_rate_path.csv` (b
 decomposition in `kim_wright_expected_rates.csv`. Console output: `data/processed/mortgage_path_run.log`.
 
 The homes model needs a 30-year mortgage rate for every year to 2035. Rather than assume one, the path is built
-from what the Treasury market prices today. Yields are as of 28-Sep-2026; the Kim-Wright fit is of 25-Sep-2026.
+from what the Treasury market prices today. Yields are as of 15-Dec-2026; the Kim-Wright fit is of 11-Dec-2026.
 The same build also produces a 10-year Treasury path, which the homes model does not use.
 
 ## Step 1. Expected one-year rates from the market
@@ -22,18 +22,18 @@ The expected one-year rate in year n is the forward implied by successive averag
 
 | Year from now | Fitted yield % | Term premium (pp) | Expected average short rate a(n) % | Expected 1-year rate y(n) % |
 |---|---|---|---|---|
-| 1 | 4.57 | 0.36 | 4.22 | 4.22 |
-| 2 | 4.83 | 0.53 | 4.30 | 4.38 |
-| 3 | 4.91 | 0.62 | 4.29 | 4.28 |
-| 4 | 4.94 | 0.68 | 4.26 | 4.16 |
-| 5 | 4.95 | 0.73 | 4.23 | 4.08 |
-| 6 | 4.97 | 0.78 | 4.19 | 4.03 |
-| 7 | 5.00 | 0.83 | 4.17 | 4.01 |
-| 8 | 5.04 | 0.89 | 4.15 | 4.01 |
-| 9 | 5.09 | 0.95 | 4.13 | 4.01 |
-| 10 | 5.14 | 1.02 | 4.12 | 4.02 |
+| 1 | 4.59 | 0.27 | 4.32 | 4.32 |
+| 2 | 4.70 | 0.40 | 4.30 | 4.28 |
+| 3 | 4.72 | 0.47 | 4.26 | 4.16 |
+| 4 | 4.72 | 0.51 | 4.21 | 4.07 |
+| 5 | 4.72 | 0.55 | 4.17 | 4.01 |
+| 6 | 4.74 | 0.60 | 4.14 | 3.98 |
+| 7 | 4.77 | 0.66 | 4.11 | 3.97 |
+| 8 | 4.81 | 0.72 | 4.10 | 3.98 |
+| 9 | 4.87 | 0.78 | 4.09 | 3.99 |
+| 10 | 4.92 | 0.85 | 4.08 | 4.00 |
 
-After year 10 the expected one-year rate is held at the year-10 value (4.02%). Monthly, each 12-month block from
+After year 10 the expected one-year rate is held at the year-10 value (4.00%). Monthly, each 12-month block from
 today carries that year's expected rate.
 
 ## Step 2. Treasury yields: compounded expectations plus a maturity premium
@@ -46,18 +46,18 @@ maturity premium:
 Each premium is backed out today, as the actual yield minus today's compounded expectation, and then held
 constant:
 
-| | Actual yield, 28-Sep-2026 | Compounded expectation | Maturity premium |
+| | Actual yield, 15-Dec-2026 | Compounded expectation | Maturity premium |
 |---|---|---|---|
-| 30-year | 5.56% | 4.05% | 1.51pp |
-| 10-year | 5.24% | 4.12% | 1.12pp |
+| 30-year | 5.24% | 4.02% | 1.22pp |
+| 10-year | 4.84% | 4.08% | 0.76pp |
 
-Kim-Wright's own 10-year term premium is 1.02pp, close to the 1.12pp backed out here.
+Kim-Wright's own 10-year term premium is 0.85pp, close to the 0.76pp backed out here.
 
 Each path therefore starts exactly at today's yield and then rolls: as the window moves forward, near-term years
-drop out and more long-run years come in. Long run: 30-year = 4.02 + 1.51 = 5.53%; 10-year = 4.02 + 1.12 = 5.14%.
+drop out and more long-run years come in. Long run: 30-year = 4.00 + 1.22 = 5.21%; 10-year = 4.00 + 0.76 = 4.76%.
 
-Cross-check on the long end (`curve_slope_check()`): the 30-20 year slope is -0.4bp per year of maturity against
-a 30-year median of +0.3, and the 20-10 slope 3.6 against 4.6. The long end is slightly flatter than usual, so
+Cross-check on the long end (`curve_slope_check()`): the 30-20 year slope is -0.3bp per year of maturity against
+a 30-year median of +0.3, and the 20-10 slope 4.3 against 4.6. The long end is slightly flatter than usual, so
 nothing points to an unusually steep curve inflating the premium.
 
 ## Step 3. Mortgage rate
@@ -71,42 +71,42 @@ spread returns to normal.
 
 ## Step 4. The current year
 
-2026 is mostly history. Each 2026 value is the actual year-to-date average (38 weeks of PMMS to 24-Sep-2026:
-6.41%) blended with the path for the remaining weeks (6.88%), giving 6.54%. The homes model receives the
+2026 is mostly history. Each 2026 value is the actual year-to-date average (49 weeks of PMMS to 10-Dec-2026:
+6.60%) blended with the path for the remaining weeks (6.56%), giving 6.60%. The homes model receives the
 rest-of-year value separately, so flat-rate scenarios can be applied to the remaining weeks only.
 
 ## Result
 
 | Year | Expected short rate (year average) % | 30y: compounded expectation % | 30y Treasury % | 10y: compounded expectation % | 10y Treasury % | 30y mortgage % |
 |---|---|---|---|---|---|---|
-| 2026 | 3.80 | 4.05 | 5.15 | 4.12 | 4.66 | 6.54 |
-| 2027 | 4.27 | 4.05 | 5.55 | 4.10 | 5.22 | 6.87 |
-| 2028 | 4.35 | 4.04 | 5.54 | 4.07 | 5.19 | 6.86 |
-| 2029 | 4.24 | 4.03 | 5.53 | 4.04 | 5.16 | 6.85 |
-| 2030 | 4.14 | 4.02 | 5.53 | 4.03 | 5.15 | 6.85 |
-| 2031 | 4.07 | 4.02 | 5.53 | 4.02 | 5.14 | 6.85 |
-| 2032-35 | 4.01-4.03 | 4.02 | 5.52-5.53 | 4.02 | 5.13-5.14 | 6.84-6.85 |
+| 2026 | 3.74 | 4.02 | 5.10 | 4.08 | 4.60 | 6.60 |
+| 2027 | 4.32 | 4.02 | 5.23 | 4.06 | 4.82 | 6.55 |
+| 2028 | 4.27 | 4.01 | 5.22 | 4.03 | 4.79 | 6.54 |
+| 2029 | 4.16 | 4.00 | 5.22 | 4.01 | 4.77 | 6.54 |
+| 2030 | 4.06 | 4.00 | 5.21 | 4.00 | 4.76 | 6.53 |
+| 2031 | 4.01 | 4.00 | 5.21 | 3.99 | 4.76 | 6.53 |
+| 2032-35 | 3.98-3.99 | 4.00 | 5.21 | 3.99-4.00 | 4.76 | 6.53 |
 
 2026 columns for the Treasuries and the mortgage rate are year averages including the actual year to date.
 
 ## The FOMC dots alternative
 
 The same build, with the expected short rates taken from the Fed instead of the market: today's effective fed
-funds rate (3.88%) moves in straight lines to the FOMC median dots of 16-Sep-2026 at each year-end (4.1% for 2026,
-4.1% for 2027, 3.9% for 2028, 3.6% for 2029) and to the longer-run dot (3.2%) by end-2030, flat after. y1 is the
+funds rate (4.14%) moves in straight lines to the FOMC median dots of 9-Dec-2026 at each year-end (4.1% for 2026,
+4.6% for 2027, 4.1% for 2028, 3.6% for 2029) and to the longer-run dot (3.4%) by end-2030, flat after. y1 is the
 average of that monthly path over the next 12 months, y2 over the 12 after, and so on.
 
 | Year | 30y: market % | 30y: dots % | 10y: market % | 10y: dots % | Mortgage: market % | Mortgage: dots % |
 |---|---|---|---|---|---|---|
-| 2027 | 5.55 | 5.54 | 5.22 | 5.17 | 6.87 | 6.86 |
-| 2029 | 5.53 | 5.49 | 5.16 | 5.02 | 6.85 | 6.81 |
-| 2031 on | 5.53 | 5.47 | 5.14 | 4.97 | 6.85 | 6.79 |
+| 2027 | 5.23 | 5.22 | 4.82 | 4.79 | 6.55 | 6.54 |
+| 2029 | 5.22 | 5.17 | 4.77 | 4.62 | 6.54 | 6.49 |
+| 2031 on | 5.21 | 5.16 | 4.76 | 4.59 | 6.53 | 6.48 |
 
-**Why the market path is the base.** From year 5 on, the dots' expected rates sit about 0.8pp below the market's,
-mostly the 3.2% longer-run dot against about 4.0% priced. Backed out of today's yields, that gap ends up inside the
-"premium": 2.27pp at 30 years and 1.77pp at 10 years, far above Kim-Wright's 1.02pp term premium. The market path
+**Why the market path is the base.** From year 5 on, the dots' expected rates sit about 0.6pp below the market's,
+mostly the 3.4% longer-run dot against about 4.0% priced. Backed out of today's yields, that gap ends up inside the
+"premium": 1.76pp at 30 years and 1.19pp at 10 years, well above Kim-Wright's 0.85pp term premium. The market path
 keeps expectations and premium consistent with each other; the dots path is kept as a scenario. For the homes
-forecast the difference is small (88.62m vs 88.65m in 2031).
+forecast the difference is small (88.91m vs 88.95m in 2031).
 
 ## Limits
 
