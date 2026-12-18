@@ -26,10 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 D = ROOT / "data" / "processed"
 
-# FOMC Summary of Economic Projections, 16-Sep-2026, Table 1, median fed funds (end of year)
-# https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm
-DOTS = {2026: 4.1, 2027: 4.1, 2028: 3.9, 2029: 3.6}
-LONGER_RUN = 3.2
+# FOMC Summary of Economic Projections, 9-Dec-2026, Table 1, median fed funds (end of year)
+# https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm
+# (the 16-Sep-2026 medians used before were 4.1, 4.1, 3.9, 3.6, longer run 3.2)
+DOTS = {2026: 4.1, 2027: 4.6, 2028: 4.1, 2029: 3.6}
+LONGER_RUN = 3.4
 LONGER_RUN_BY = 2030          # reached at end-2030, flat after
 MATURITIES = {"30y": 30, "10y": 10}
 SOURCES = {"market": "Market (Kim-Wright expected short rates)", "dots": "FOMC dots"}

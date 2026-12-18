@@ -230,7 +230,7 @@ only 1.4m owners. Rates are clipped to 0-100.
 
 | Driver | Base assumption |
 |---|---|
-| Mortgage rate | the market path (`docs/methodology-rate-path.md`): 6.54% in 2026 (actual year-to-date average of 6.41% blended with the path for the remaining weeks), 6.87% in 2027, 6.85% from 2029 |
+| Mortgage rate | the market path (`docs/methodology-rate-path.md`): 6.60% in 2026 (actual year-to-date average of 6.60% blended with the path for the remaining weeks), 6.55% in 2027, 6.53-6.54% from 2029 |
 | NAR mortgage rate | PMMS + 0.07pp (the 2021-25 average gap) |
 | Price / income | 3.94 (2025) to 3.86 (2026) and 3.73 (2027), then flat: Fannie Mae's house-price forecast of 11-Sep-2026 (+2.3% in 2026, +1.0% in 2027) against NAR median family income at its 2015-25 trend (+4.5% a year). No further relief after 2027 |
 | Delinquency | 1.83%, the average of the latest four quarters |
@@ -265,7 +265,7 @@ bites in 2027.
 | Scenario | What changes |
 |---|---|
 | Base | market rate path, low-immigration households, Fannie Mae price path, delinquency 1.83% |
-| Fed dots path | mortgage rate built the same way from the FOMC median dots of 16-Sep-2026 |
+| Fed dots path | mortgage rate built the same way from the FOMC median dots of 9-Dec-2026 |
 | Mortgage 6.0 / 6.5 / 7.0 / 7.5 / 8.0% flat | flat rate for the remaining weeks of 2026 and every later year |
 | Price/income flat at 2025 (no relief) | price/income held at 3.94 |
 | 8.0% flat with no price relief | both |

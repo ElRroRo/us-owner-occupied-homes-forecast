@@ -19,6 +19,8 @@ hist = pd.read_csv(D / "tenure_by_age.csv").groupby("year").owners_k.sum() / 100
 fc = pd.read_csv(D / "owner_occupied_forecast.csv")
 fan = pd.read_csv(D / "owner_occupied_fan_base.csv", index_col=0)
 fan.index = fan.index.astype(int)
+# average 2027-35 mortgage rate on the market path, for the legend (rounded to 0.05pp)
+MKT_AVG = pd.read_csv(D / "mortgage_rate_path.csv").set_index("year").mortgage_30y.loc[2027:2035].mean()
 
 # one hue, light -> dark with the rate: magnitude, not identity
 shades = {"PMMS 6.0%": "#9ecae1", "Market path": "#2171b5", "PMMS 8.0%": "#08306b"}
@@ -34,7 +36,8 @@ ax.fill_between(fan.index, fan["0.1"], fan["0.9"], color="#2171b5", alpha=0.12, 
 for name, col in shades.items():
     s = fc[fc.scenario == name].set_index("year").owners_k / 1000
     base = name == "Market path"
-    lab = "Base: mortgage from market rate path (~6.85%)" if base else f"Mortgage {name.split()[1]} flat"
+    lab = (f"Base: mortgage from market rate path (~{round(MKT_AVG * 20) / 20:.2f}%)" if base
+           else f"Mortgage {name.split()[1]} flat")
     ax.plot(s.index, s.values, color=col, lw=2.6 if base else 1.8, label=lab)
     ax.annotate(f"{'Market' if base else name.split()[1]}: {s.loc[2031]:.1f}m in 2031, {s.loc[2035]:.1f}m in 2035", (2035, s.loc[2035]),
                 xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=ink)
